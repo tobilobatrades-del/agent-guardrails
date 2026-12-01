@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {"type": "command", "command": "python /path/to/agent-guardrails/hooks/no_false_tool_claims.py", "timeout": 15},
+          {"type": "command", "command": "python /path/to/agent-guardrails/hooks/no_permission_asking.py", "timeout": 15}
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent|.*delegate_task",
+        "hooks": [
+          {"type": "command", "command": "python /path/to/agent-guardrails/hooks/model_guard.py", "timeout": 15}
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {"type": "command", "command": "python /path/to/agent-guardrails/hooks/context_handoff.py", "timeout": 15}
+        ]
+      }
+    ]
+  }
+}

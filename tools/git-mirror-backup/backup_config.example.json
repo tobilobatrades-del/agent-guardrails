@@ -1,0 +1,15 @@
+{
+  "owner": "your-github-name",
+  "targets": [
+    {
+      "github": "my-projects-backup",
+      "repos": ["C:/Code/app-one", "C:/Code/app-two"]
+    },
+    {
+      "github": "experiments-backup",
+      "discover": "C:/Code/experiments"
+    }
+  ],
+  "alert_after_failures": 3,
+  "alert_command": ["python", "notify.py", "--subject", "{subject}", "--body-file", "{body_file}"]
+}

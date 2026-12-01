@@ -1,0 +1,5 @@
+__pycache__/
+.test_scratch/
+backup_config.json
+backup_status.json
+backup.log

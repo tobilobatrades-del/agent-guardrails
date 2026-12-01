@@ -1,0 +1,29 @@
+{
+  "permission_reason": "Your reply ends by asking for a go-ahead. If the step is inside the task you were given, do it now and report the result. If it is extra scope, mention it in one line and end. Only money, something hard to undo, or the user's own decision needs the user: then ask with lettered options (A/B/C) and your pick.",
+
+  "tool_routes": [
+    "Tools can load late. Search for the tool by keyword first (in Claude Code: ToolSearch).",
+    "Email: run python tools/notify.py --subject ... --body-file ...",
+    "Desktop control: hand that one step to an agent that has it.",
+    "Only a sign-in that just the user can do is a real blocker."
+  ],
+
+  "model_rules": [
+    {
+      "tool": "^Agent$",
+      "field": "model",
+      "allowed": ["opus", "sonnet"]
+    },
+    {
+      "tool": "delegate_task$",
+      "field": "target.model",
+      "allowed": ["claude-opus-5-5", "claude-sonnet-5-5"],
+      "require": {"target.options.fastMode": true}
+    }
+  ],
+  "model_rule_note": "Team rule: every helper names its model. Resend the call with the model spelled out.",
+
+  "handoff_tokens": 150000,
+  "ceiling_tokens": 200000,
+  "repeat_hours": 2
+}
