@@ -102,6 +102,46 @@ Agents are bad at judging their own screens. So:
 - **[Private backups](tools/git-mirror-backup)** of every repository and every agent branch, every 30 minutes.
 - **Commits stay small and say what now works**, for example `fix(orders): a lost reply no longer re-sends the entry`. A commit is not acceptance, and not a release.
 
+## 13. Agents talk like a person, not a status report
+
+I read dozens of agent replies a day, so how they're written matters as much as what's in them.
+
+- **Plain words**, short sentences, written so a 13-year-old understands them on the first read. Any technical term gets explained.
+- **Lead with what changed or what was found**, why it matters, and the next step. Say clearly when I need to act.
+- **No filler, flattery or stock AI phrases.** Uncertainty is stated as it really is, not rounded up to "done".
+- **Every progress claim is backed by something the agent actually ran this session**, and anything not verified is named as not verified.
+
+## 14. Stay inside the request
+
+- **My request sets the scope.** An agent doesn't quietly shrink it, grow it or swap it for something easier.
+- **A question gets an answer, not a project.** When I describe a problem or ask something, the deliverable is the agent's assessment.
+- **Other problems get reported, not fixed unasked.** An agent that spots a bug next door says so in one line.
+- **One writer per piece of code.** Two agents never edit the same source at once. Shared changes go through the lead.
+
+## 15. Send each step to the agent that has the tool
+
+Different agents have different tools. One can control my Windows desktop. Another has my email, calendar, files and notes. Tools also load late, which is why agents used to claim they "didn't have" one.
+
+- **Before saying a tool is missing, search for it.** [A hook](hooks/no_false_tool_claims.py) enforces this.
+- **If another agent has the tool, hand that one step to it** as a small helper task, then carry on.
+- **The instruction files for both assistants stay word-for-word identical**, and that's checked after every edit. Two agents working under two different rulebooks was a quiet source of drift.
+
+## 16. Save money without cutting corners
+
+- **Batch work that doesn't depend on each other**: read several files, run several checks, in one go.
+- **Don't poll.** A running helper wakes the lead when it finishes. Checking on it every minute just burns money.
+- **Script anything that repeats**, and reuse tools that already exist.
+- **Never save money by skipping a check, hiding a failure or thinking less on a hard problem.** That costs far more later.
+- **Heavy jobs** (big scans, full test suites) **wait when the computer is low on memory**, and helpers are limited to what the task needs.
+
+## 17. Decisions live in files, not in chat
+
+- **Decisions and unfinished work go into the project's own files.** Stale plans get deleted, so nobody follows an old one.
+- **Agents read the current rules and evidence for their task**, not whole histories.
+- **When a decision comes back, the agent repeats it in one line and records it** in the project, so the next agent doesn't ask again.
+- **A new lead turns off the previous lead's leftover scheduled jobs**, so nothing runs that nobody owns.
+- **I get a message only at a milestone or a real blocker.** Everything else is in `STATUS.md` when I want it.
+
 ---
 
 ## Start with your own version
