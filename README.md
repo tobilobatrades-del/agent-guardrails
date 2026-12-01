@@ -6,6 +6,8 @@ I build my trading software by directing AI coding agents (Claude Code and Codex
 
 These are the hooks I run every day, with my personal settings moved into a config file.
 
+**The full method is in [PLAYBOOK.md](PLAYBOOK.md):** how one person runs AI agents across three projects, the rules, and the failures that produced each one.
+
 ## The guardrails
 
 | Hook | When it runs | The habit it stops | What it does instead |
